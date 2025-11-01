@@ -6,7 +6,7 @@
 
   <groupId>ru.simplex2</groupId>
   <artifactId>vkid_spring_security</artifactId>
-  <version>1.0-SNAPSHOT</version>
+  <version>1.0</version>
 
   <name>vkid_spring_security</name>
   <description>A simple vkid_spring_security.</description>
