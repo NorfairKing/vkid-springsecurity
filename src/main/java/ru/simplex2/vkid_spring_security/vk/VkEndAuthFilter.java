@@ -55,6 +55,8 @@ public class VkEndAuthFilter extends AbstractAuthenticationProcessingFilter {
 
     public Authentication attemptAuthentication(HttpServletRequest request, HttpServletResponse response) throws AuthenticationException, IOException {
         Map<String, String[]> parameterMap = request.getParameterMap();
+        LOG.debug("VkEndAuthFilter, Session id is {}", request.getSession().getId());
+        LOG.debug("VkEndAUthFilter, state attribute is {}", request.getSession().getAttribute(STATE_ATTRIBUTE_KEY));
         String stateFromSession = request.getSession().getAttribute(STATE_ATTRIBUTE_KEY).toString();
         if (!stateFromSession.equals(parameterMap.get("state")[0])) {
             String errorMessage = "Wrong state!";

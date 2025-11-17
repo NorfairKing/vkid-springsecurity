@@ -52,6 +52,8 @@ public class VkBeginAuthFilter implements Filter {
         String state = keyGen.generateKey();
         HttpSession httpSession = httpServletRequest.getSession();
         httpSession.setAttribute(VkEndAuthFilter.STATE_ATTRIBUTE_KEY, state);
+        LOG.debug("VkBeginAuthFilter, Session id is {}", httpServletRequest.getSession().getId());
+        LOG.debug("VkBeginAuthFilter, state is {}", state);
         httpServletResponse.sendRedirect("https://id.vk.ru/authorize?response_type=code&client_id=" + vkSettings.getClientId()
                 + "&scope=email&redirect_uri=" + vkSettings.getRedirectUri()
                 + "&code_challenge_method=S256&code_challenge=" + vkSettings.generateCodeChallenge(vkSettings.generateCodeVerifier())
