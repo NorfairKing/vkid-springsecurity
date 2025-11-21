@@ -87,10 +87,20 @@ public class VkEndAuthFilter extends AbstractAuthenticationProcessingFilter {
         userDataRequestBody.add("access_token", responseBodyMap.get("access_token"));
         HttpEntity<MultiValueMap<String, String>> userDataRequestEntity = new HttpEntity<>(userDataRequestBody, headers);
         ResponseEntity<Map> userDataResponseEntity = restTemplate.postForEntity("https://id.vk.ru/oauth2/user_info", userDataRequestEntity, Map.class);
-        Map<String, Object> userData = (Map<String, Object>) userDataResponseEntity.getBody().get("user");
+        Map responseData = userDataResponseEntity.getBody();
+        Map<String, Object> userData = (Map<String, Object>) responseData.get("user");
 
         if (userData == null) {
-            LOG.error("Response body returned from https://id.vk.ru/oauth2/user_info is null");
+            LOG.error("Key 'user' in response from 'https://id.vk.ru/oauth2/user_info' contains null value!");
+            if (responseData.get("error") != null) {
+                LOG.error("error : {}", responseData.get("error"));
+            }
+            if (responseData.get("error_description") != null) {
+                LOG.error("error_description : {}", responseData.get("error_description"));
+            }
+            if (responseData.get("state") != null) {
+                LOG.error("state : {}", responseData.get("state"));
+            }
             return null;
         }
         VkUser vkUser = createVkUser(userData);
