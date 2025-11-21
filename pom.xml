@@ -6,11 +6,11 @@
 
   <groupId>ru.simplex2</groupId>
   <artifactId>vkid_spring_security</artifactId>
-  <version>1.2-SNAPSHOT</version>
+  <version>1.4-SNAPSHOT</version>
 
   <name>vkid_spring_security</name>
   <description>A simple vkid_spring_security.</description>
-  <!-- FIXME change it to the project's website -->
+
   <url>https://simplex-software.ru/</url>
 
   <properties>
@@ -19,6 +19,19 @@
 <!--    <maven.compiler.target>1.7</maven.compiler.target>-->
       <maven.compiler.release>11</maven.compiler.release>
   </properties>
+
+
+    <distributionManagement>
+        <repository>
+            <id>mvn.simplex</id>
+            <layout>default</layout>
+            <!--define url in settings xml-->
+            <url>${distributionManagementUrl}</url>
+        </repository>
+    </distributionManagement>
+
+
+
 
   <dependencies>
 
