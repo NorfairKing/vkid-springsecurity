@@ -15,6 +15,7 @@ import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 import java.io.IOException;
 import java.security.SecureRandom;
+import java.util.Map;
 
 public class VkBeginAuthFilter implements Filter {
     private static final Logger LOG = LoggerFactory.getLogger(VkBeginAuthFilter.class);
@@ -29,8 +30,10 @@ public class VkBeginAuthFilter implements Filter {
     @Override
     public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws IOException {
         HttpServletRequest httpServletRequest = (HttpServletRequest) request;
-        LOG.debug("REQUEST URI: " + httpServletRequest.getRequestURI());
-        LOG.debug("PARAMETERS MAP: " + request.getParameterMap().toString());
+        LOG.debug("REQUEST URI: {}", httpServletRequest.getRequestURI());
+        LOG.debug("PARAMETERS MAP: {}", request.getParameterMap().toString());
+        LOG.debug("PARAMETER MAP PRETTY: {}", getParameterMapPrettyString(request));
+
         HttpServletResponse httpServletResponse = (HttpServletResponse) response;
         StringKeyGenerator keyGen = () -> {
             BytesKeyGenerator bytesKeyGen = new BytesKeyGenerator() {
@@ -58,6 +61,15 @@ public class VkBeginAuthFilter implements Filter {
                 + "&scope=email&redirect_uri=" + vkSettings.getRedirectUri()
                 + "&code_challenge_method=S256&code_challenge=" + vkSettings.generateCodeChallenge(vkSettings.generateCodeVerifier())
                 + "&state=" + state);
+    }
+
+    private StringBuilder getParameterMapPrettyString(ServletRequest request) {
+        StringBuilder resultMapOutputString = new StringBuilder();
+        for (Map.Entry<String, String[]> entry : request.getParameterMap().entrySet()) {
+            String pair = entry.getKey() + " : " + String.join(", ", entry.getValue());
+            resultMapOutputString.append(pair).append(System.lineSeparator());
+        }
+        return resultMapOutputString;
     }
 
     public VkSettings getVkSettings() {
